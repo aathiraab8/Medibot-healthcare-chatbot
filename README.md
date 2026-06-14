@@ -1,203 +1,60 @@
-<<<<<<< HEAD
-# Medi Bot - AI Medical Assistant
+MediBot - Healthcare Chatbot
 
-An intelligent medical chatbot with user authentication, personalized health tips, and prescription management.
+Overview
 
-## Features
+MediBot is a healthcare chatbot developed as an academic project to provide basic health-related assistance through an interactive conversational interface. The application allows users to create a profile, manage prescription records, receive health tips, and interact with an AI-powered chatbot for general wellness guidance.
 
-### 🔐 Authentication System
-- **Login Page**: Secure login with email and password
-- **Registration Page**: Create account with personal health information
-- **Session-Based Authentication**: All user data stored in session storage
+Features
 
-### 📊 Dashboard Features
-- **Personal Profile**: View and manage personal health details
-  - Full name, email, age, gender
-  - Blood group
-  - Medical conditions
-  
-- **Prescriptions Management**: 
-  - Add new prescriptions
-  - View all prescriptions
-  - Delete prescriptions
-  - Track medication details (dosage, frequency, prescribed by, dates)
+* User registration and login system
+* Personalized health profile management
+* AI-powered healthcare chatbot
+* Health tips based on user profile information
+* Prescription management (Add, Update, Delete, View)
+* Responsive and user-friendly interface
 
-- **AI-Powered Health Tips**: 
-  - Personalized health recommendations based on:
-    - Age
-    - Gender
-    - Blood group
-    - Medical conditions
-  - Powered by Groq AI (Llama 3.3 70B model)
-  - Refresh tips on demand
+Technologies Used
 
-- **Integrated Chatbot**: 
-  - Chat with Medi Bot directly from dashboard
-  - Context-aware responses based on your profile
-  - Medical information and guidance
+* HTML5
+* CSS3
+* JavaScript (ES6+)
+* Groq API
+* Llama 3.3 70B Versatile Model
 
-### 💬 Main Chatbot
-- Accessible from homepage
-- Groq AI-powered responses
-- Medical assistance and guidance
-- Emoji support and file attachments
+Project Structure
 
-## Setup Instructions
+* Frontend developed using HTML, CSS, and JavaScript
+* User authentication and profile management
+* Chatbot integration using Groq’s LLM API
+* LocalStorage and SessionStorage for data persistence
+* Prescription tracking module
 
-### 1. Get Groq API Key
+How to Run
 
-1. Visit [Groq Console](https://console.groq.com/)
-2. Sign up or log in to your account
-3. Navigate to API Keys section
-4. Create a new API key
-5. Copy your API key
+1. Clone the repository
 
-### 2. Configure API Keys
+git clone https://github.com/aathiraab8/medibot-healthcare-chatbot.git
 
-Replace the Groq API key in the following files:
+2. Open the project folder.
+3. Add your Groq API key in the configuration file.
+4. Open index.html in a web browser or run using VS Code Live Server.
 
-#### dashboard.js (Line 20)
-```javascript
-const GROQ_API_KEY = 'YOUR_GROQ_API_KEY_HERE';
-```
+Future Improvements
 
-#### script.js (Line 11)
-```javascript
-const GROQ_API_KEY = "YOUR_GROQ_API_KEY_HERE";
-```
+* Symptom-based disease prediction
+* Appointment scheduling
+* Medication reminders
+* Medical report analysis
+* Multi-language support
 
-### 3. Run the Application
+Disclaimer
 
-1. Open `index.html` in your web browser
-2. Click "Login / Register" button
-3. Create a new account with your details
-4. Start using the dashboard!
+This project was developed for academic and learning purposes. It does not provide medical diagnoses and should not be used as a substitute for professional medical advice.
 
-## File Structure
+Author
 
-```
-├── index.html              # Landing page
-├── login.html              # Login page
-├── register.html           # Registration page
-├── dashboard.html          # User dashboard
-├── script.js               # Main chatbot logic
-├── auth.js                 # Authentication logic
-├── dashboard.js            # Dashboard functionality
-├── style.css               # Landing page styles
-├── auth.css                # Auth pages styles
-├── dashboard.css           # Dashboard styles
-└── README.md               # This file
-```
+Aathira A B
 
-## Technology Stack
+B.Sc Artificial Intelligence and Machine Learning
 
-- **Frontend**: HTML5, CSS3, JavaScript (Vanilla)
-- **AI Model**: Groq (Llama 3.3 70B Versatile)
-- **Storage**: 
-  - SessionStorage (current user session)
-  - LocalStorage (user accounts)
-- **Icons**: Material Symbols
-- **Emoji Picker**: Emoji Mart
-
-## Session Management
-
-- User data is stored in **sessionStorage** (cleared when browser tab is closed)
-- User accounts are stored in **localStorage** (persistent)
-- Prescriptions are session-based and cleared on logout
-
-## Security Notes
-
-⚠️ **Important**: This is a demo application with basic authentication.
-
-For production use:
-- Implement proper backend authentication
-- Use secure password hashing (bcrypt)
-- Store data in a secure database
-- Use HTTPS
-- Implement JWT tokens
-- Add rate limiting
-- Sanitize user inputs
-
-## Features in Detail
-
-### Registration
-Collect comprehensive user information:
-- Full Name
-- Email
-- Age
-- Gender (Male/Female/Other)
-- Blood Group (A+, A-, B+, B-, AB+, AB-, O+, O-)
-- Medical Conditions (optional)
-- Password (minimum 6 characters)
-
-### Dashboard Sections
-
-1. **Overview**: Quick health metrics and tips
-2. **Personal Details**: View profile information
-3. **Prescriptions**: Manage medications
-4. **Health Tips**: AI-generated personalized tips
-5. **Chat with Bot**: Interactive AI assistant
-
-### AI Health Tips
-
-The system generates personalized health tips based on:
-- User's age
-- Gender
-- Blood group
-- Medical conditions (if any)
-
-Tips are refreshable and cover:
-- Preventive health
-- Nutrition advice
-- Exercise recommendations
-- Lifestyle improvements
-
-## Browser Compatibility
-
-- Chrome (recommended)
-- Firefox
-- Safari
-- Edge
-
-## Troubleshooting
-
-### Health tips not loading?
-- Check your Groq API key is valid
-- Ensure you have internet connection
-- Check browser console for errors
-
-### Login not working?
-- Make sure you've registered first
-- Check email and password are correct
-- Clear browser cache if issues persist
-
-### Prescriptions not saving?
-- Ensure all required fields are filled
-- Check that sessionStorage is enabled in your browser
-
-## Future Enhancements
-
-- [ ] Backend API integration
-- [ ] Database storage
-- [ ] Email verification
-- [ ] Password reset functionality
-- [ ] Appointment scheduling
-- [ ] Doctor consultation booking
-- [ ] Medical report uploads
-- [ ] Reminder notifications
-- [ ] Multi-language support
-
-## License
-
-This project is for educational purposes.
-
-## Support
-
-For issues or questions, please contact the development team.
-
----
-
-**Note**: Always consult with qualified healthcare professionals for medical advice. This chatbot is for informational purposes only.
-=======
-# Medibot-healthcare-chatbot
->>>>>>> 9ebb7dc1f6fcd58bd5800c7190ebb9556fc036ca
+Adithya College of Arts and Science, Coimbatore
