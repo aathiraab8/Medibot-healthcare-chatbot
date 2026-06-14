@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="logo.png">
+    <title>Dashboard - Medi Bot</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@48,400,0,0&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@48,400,1,0" />
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Medi Bot</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-section="overview">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    <span>Overview</span>
+                </a>
+                <a href="#" class="nav-item" data-section="profile">
+                    <span class="material-symbols-outlined">person</span>
+                    <span>Personal Details</span>
+                </a>
+                <a href="#" class="nav-item" data-section="prescriptions">
+                    <span class="material-symbols-outlined">medication</span>
+                    <span>Prescriptions</span>
+                </a>
+                <a href="#" class="nav-item" data-section="health-tips">
+                    <span class="material-symbols-outlined">lightbulb</span>
+                    <span>Health Tips</span>
+                </a>
+                <a href="#" class="nav-item" data-section="chatbot">
+                    <span class="material-symbols-outlined">smart_toy</span>
+                    <span>Chat with Bot</span>
+                </a>
+                <a href="#" class="nav-item logout" id="logoutBtn">
+                    <span class="material-symbols-outlined">logout</span>
+                    <span>Logout</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="dashboard-header">
+                <h1 id="welcomeMessage">Welcome!</h1>
+                <div class="user-info">
+                    <span id="userEmail"></span>
+                </div>
+            </header>
+
+            <!-- Overview Section -->
+            <section id="overview" class="content-section active">
+                <h2>Health Overview</h2>
+                <div class="cards-grid">
+                    <div class="info-card">
+                        <span class="material-symbols-outlined card-icon">health_and_safety</span>
+                        <h3>Health Status</h3>
+                        <p class="card-value">Good</p>
+                    </div>
+                    <div class="info-card">
+                        <span class="material-symbols-outlined card-icon">medication</span>
+                        <h3>Active Prescriptions</h3>
+                        <p class="card-value" id="prescriptionCount">0</p>
+                    </div>
+                    <div class="info-card">
+                        <span class="material-symbols-outlined card-icon">event</span>
+                        <h3>Last Visit</h3>
+                        <p class="card-value" id="lastVisit">N/A</p>
+                    </div>
+                    <div class="info-card">
+                        <span class="material-symbols-outlined card-icon">bloodtype</span>
+                        <h3>Blood Group</h3>
+                        <p class="card-value" id="bloodGroupDisplay">-</p>
+                    </div>
+                </div>
+                
+                <div class="quick-tips">
+                    <h3>Today's Quick Health Tips</h3>
+                    <div id="quickTipsContainer" class="tips-loading">
+                        <div class="loading-spinner"></div>
+                        <p>Loading personalized health tips...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Personal Details Section -->
+            <section id="profile" class="content-section">
+                <h2>Personal Details</h2>
+                <div class="profile-card">
+                    <div class="profile-info">
+                        <div class="info-row">
+                            <span class="info-label">Full Name:</span>
+                            <span class="info-value" id="profileName">-</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Email:</span>
+                            <span class="info-value" id="profileEmail">-</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Age:</span>
+                            <span class="info-value" id="profileAge">-</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Gender:</span>
+                            <span class="info-value" id="profileGender">-</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Blood Group:</span>
+                            <span class="info-value" id="profileBloodGroup">-</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Medical Conditions:</span>
+                            <span class="info-value" id="profileConditions">None</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Prescriptions Section -->
+            <section id="prescriptions" class="content-section">
+                <h2>My Prescriptions</h2>
+                <div class="section-actions">
+                    <button class="btn-primary" id="addPrescriptionBtn">
+                        <span class="material-symbols-outlined">add</span>
+                        Add Prescription
+                    </button>
+                </div>
+                <div id="prescriptionsList" class="prescriptions-list">
+                    <div class="empty-state">
+                        <span class="material-symbols-outlined">medication</span>
+                        <p>No prescriptions added yet</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Health Tips Section -->
+            <section id="health-tips" class="content-section">
+                <h2>Personalized Health Tips</h2>
+                <div class="section-actions">
+                    <button class="btn-primary" id="refreshTipsBtn">
+                        <span class="material-symbols-outlined">refresh</span>
+                        Refresh Tips
+                    </button>
+                </div>
+                <div id="healthTipsContainer" class="health-tips-container">
+                    <div class="tips-loading">
+                        <div class="loading-spinner"></div>
+                        <p>Loading personalized health tips...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chatbot Section -->
+            <section id="chatbot" class="content-section">
+                <h2>Chat with Medi Bot</h2>
+                <div class="chatbot-container">
+                    <div class="chat-messages" id="dashboardChat">
+                        <div class="message bot-message">
+                            <svg class="bot-avatar" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 1024 1024">
+                                <path d="M738.3 287.6H285.7c-59 0-106.8 47.8-106.8 106.8v303.1c0 59 47.8 106.8 106.8 106.8h81.5v111.1c0 .7.8 1.1 1.4.7l166.9-110.6 41.8-.8h117.4l43.6-.4c59 0 106.8-47.8 106.8-106.8V394.5c0-59-47.8-106.9-106.8-106.9zM351.7 448.2c0-29.5 23.9-53.5 53.5-53.5s53.5 23.9 53.5 53.5-23.9 53.5-53.5 53.5-53.5-23.9-53.5-53.5zm157.9 267.1c-67.8 0-123.8-47.5-132.3-109h264.6c-8.6 61.5-64.5 109-132.3 109zm110-213.7c-29.5 0-53.5-23.9-53.5-53.5s23.9-53.5 53.5-53.5 53.5 23.9 53.5 53.5-23.9 53.5-53.5 53.5zM867.2 644.5V453.1h26.5c19.4 0 35.1 15.7 35.1 35.1v121.1c0 19.4-15.7 35.1-35.1 35.1h-26.5zM95.2 609.4V488.2c0-19.4 15.7-35.1 35.1-35.1h26.5v191.3h-26.5c-19.4 0-35.1-15.7-35.1-35.1zM561.5 149.6c0 23.4-15.6 43.3-36.9 49.7v44.9h-30v-44.9c-21.4-6.5-36.9-26.3-36.9-49.7 0-28.6 23.3-51.9 51.9-51.9s51.9 23.3 51.9 51.9z"/>
+                            </svg>
+                            <div class="message-text">Hello! I'm your personal health assistant. How can I help you today?</div>
+                        </div>
+                    </div>
+                    <div class="chat-input-container">
+                        <input type="text" id="dashboardChatInput" placeholder="Type your message...">
+                        <button id="dashboardSendBtn" class="btn-send">
+                            <span class="material-symbols-outlined">send</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Add Prescription Modal -->
+    <div id="prescriptionModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Prescription</h3>
+                <span class="close-modal">&times;</span>
+            </div>
+            <form id="prescriptionForm">
+                <div class="form-group">
+                    <label for="medicationName">Medication Name</label>
+                    <input type="text" id="medicationName" required>
+                </div>
+                <div class="form-group">
+                    <label for="dosage">Dosage</label>
+                    <input type="text" id="dosage" placeholder="e.g., 500mg" required>
+                </div>
+                <div class="form-group">
+                    <label for="frequency">Frequency</label>
+                    <input type="text" id="frequency" placeholder="e.g., Twice daily" required>
+                </div>
+                <div class="form-group">
+                    <label for="prescribedBy">Prescribed By</label>
+                    <input type="text" id="prescribedBy" placeholder="Doctor's name" required>
+                </div>
+                <div class="form-group">
+                    <label for="prescribedDate">Date Prescribed</label>
+                    <input type="date" id="prescribedDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="notes">Notes (Optional)</label>
+                    <textarea id="notes" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn-primary">Add Prescription</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
