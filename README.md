@@ -2,7 +2,7 @@ MediBot - Healthcare Chatbot
 
 Overview
 
-MediBot is a healthcare chatbot developed as an academic project to provide basic health-related assistance through an interactive conversational interface. The application allows users to create a profile, manage prescription records, receive health tips, and interact with an AI-powered chatbot for general wellness guidance.
+AI-powered healthcarre chatbot built with HTML, CSS, and JavaScript, using the Groq API (Llama 3.3 70B) for AI-driven responses. Includes user authentication, personalized health profiles, and prescription tracking.
 
 Features
 
